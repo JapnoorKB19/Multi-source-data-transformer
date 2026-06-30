@@ -1,0 +1,6 @@
+name,email,phone,current_company,title,location,linkedin_url,github_url,years_experience
+Alice Johnson,alice.johnson@email.com,+14155552671,TechCorp,Senior Software Engineer,"San Francisco, CA, USA",https://linkedin.com/in/alicejohnson,https://github.com/alicejohnson,7
+Bob Smith,bob.smith@gmail.com,(650) 555-0192,DataSystems Inc,Data Scientist,"New York, NY, US",https://linkedin.com/in/bobsmith,,5
+Alice Johnson,alicej@work.com,415-555-2671,TechCorp Inc,Staff Engineer,"San Francisco, California",https://linkedin.com/in/alicejohnson,,
+Corrupt Row,not-an-email,BADPHONE,,,,,
+,missing@email.com,+442071234567,SomeCo,Engineer,"London, UK",,

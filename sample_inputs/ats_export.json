@@ -1,0 +1,85 @@
+[
+  {
+    "applicant_id": "ATS-001",
+    "applicant_name": "Alice Johnson",
+    "contact_email": "alice.johnson@email.com",
+    "contact_phone": "4155552671",
+    "employer": "TechCorp",
+    "job_title": "Senior Software Engineer",
+    "city": "San Francisco",
+    "state": "CA",
+    "country_code": "US",
+    "summary": "Experienced backend engineer with 7 years in distributed systems.",
+    "skill_tags": ["Python", "Go", "Kubernetes", "AWS", "Distributed Systems", "REST APIs"],
+    "work_history": [
+      {
+        "org": "TechCorp",
+        "role": "Senior Software Engineer",
+        "from": "2020-03",
+        "to": null,
+        "desc": "Led design of microservices platform serving 10M+ users."
+      },
+      {
+        "org": "StartupXYZ",
+        "role": "Software Engineer",
+        "from": "2017-06",
+        "to": "2020-02",
+        "desc": "Built data ingestion pipelines in Python."
+      }
+    ],
+    "education_history": [
+      {
+        "school": "UC Berkeley",
+        "degree_type": "Bachelor of Science",
+        "major": "Computer Science",
+        "grad_year": "2017"
+      }
+    ],
+    "profile_urls": {
+      "linkedin": "https://linkedin.com/in/alicejohnson",
+      "github": "https://github.com/alicejohnson"
+    }
+  },
+  {
+    "applicant_id": "ATS-002",
+    "applicant_name": "Bob Smith",
+    "contact_email": "bob.smith@gmail.com",
+    "contact_phone": "+16505550192",
+    "employer": "DataSystems Inc",
+    "job_title": "Data Scientist",
+    "city": "New York",
+    "state": "NY",
+    "country_code": "US",
+    "summary": "ML engineer focused on NLP and recommendation systems.",
+    "skill_tags": ["Python", "ML", "TensorFlow", "SQL", "Spark", "NLP"],
+    "work_history": [
+      {
+        "org": "DataSystems Inc",
+        "role": "Data Scientist",
+        "from": "2021-01",
+        "to": null,
+        "desc": "Built recommendation models improving CTR by 25%."
+      }
+    ],
+    "education_history": [
+      {
+        "school": "MIT",
+        "degree_type": "Master of Science",
+        "major": "Data Science",
+        "grad_year": "2020"
+      }
+    ],
+    "profile_urls": {}
+  },
+  {
+    "applicant_id": "ATS-003",
+    "applicant_name": null,
+    "contact_email": "INVALID-EMAIL",
+    "contact_phone": "000",
+    "employer": "",
+    "job_title": null,
+    "skill_tags": "not-a-list",
+    "work_history": null,
+    "education_history": []
+  }
+]

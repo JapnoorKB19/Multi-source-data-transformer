@@ -1,0 +1,24 @@
+RECRUITER NOTES - Weekly Pipeline Review
+Date: 2024-01-15
+
+--- Alice Johnson (alice.johnson@email.com) ---
+Spoke with Alice on Jan 12. She's been at TechCorp for about 4 years. Impressive background in distributed systems
+and cloud infrastructure. She mentioned she's proficient in Python, Go, and has hands-on Kubernetes experience.
+Strong communication skills. She's open to a Staff Engineer or Principal role.
+Current comp: ~$220k base. Located in San Francisco (works hybrid).
+LinkedIn: https://linkedin.com/in/alicejohnson
+Note: she also goes by "Ali" informally.
+
+--- Bob Smith (bob.smith@gmail.com) ---
+Bob interviewed on Jan 10. Data Science background, currently at DataSystems. He has experience with
+TensorFlow, PyTorch, and SQL. Also mentioned Apache Spark for big data workloads.
+He has a Master's from MIT. 5 years total experience. Open to remote.
+Phone: (650) 555-0192. NYC based currently but willing to relocate.
+Skills noted: Python, machine learning, NLP, recommendation systems, data pipelines.
+
+--- Charlie Brown (charlie.brown@example.com) ---
+New candidate referred by Dave. No ATS record yet. Has background in frontend - React, TypeScript, Node.js.
+About 3 years experience. Currently at WebAgency as a Frontend Developer. Based in Austin, TX.
+Phone mentioned: +1-512-555-0311
+GitHub: https://github.com/charlieb (has active open source contributions)
+Education: BS Computer Science, UT Austin, 2021.

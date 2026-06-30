@@ -1,0 +1,559 @@
+[
+  {
+    "candidate_id": "cand_8e75cc8dae1f",
+    "full_name": "Alice Johnson",
+    "emails": [
+      "alice.johnson@email.com",
+      "alicej@work.com"
+    ],
+    "phones": [
+      "+14155552671"
+    ],
+    "location": {
+      "city": "San Francisco",
+      "region": "CA",
+      "country": "US"
+    },
+    "links": {
+      "linkedin": "https://linkedin.com/in/alicejohnson",
+      "github": "https://github.com/alicejohnson",
+      "portfolio": null,
+      "other": []
+    },
+    "headline": "Experienced backend engineer with 7 years in distributed systems.",
+    "years_experience": 7.0,
+    "skills": [
+      {
+        "name": "Python",
+        "confidence": 0.9,
+        "sources": [
+          "ats_json",
+          "recruiter_notes"
+        ]
+      },
+      {
+        "name": "Go",
+        "confidence": 0.9,
+        "sources": [
+          "ats_json",
+          "recruiter_notes"
+        ]
+      },
+      {
+        "name": "Kubernetes",
+        "confidence": 0.9,
+        "sources": [
+          "ats_json",
+          "recruiter_notes"
+        ]
+      },
+      {
+        "name": "AWS",
+        "confidence": 0.9,
+        "sources": [
+          "ats_json"
+        ]
+      },
+      {
+        "name": "Distributed Systems",
+        "confidence": 0.9,
+        "sources": [
+          "ats_json",
+          "recruiter_notes"
+        ]
+      },
+      {
+        "name": "REST APIs",
+        "confidence": 0.9,
+        "sources": [
+          "ats_json"
+        ]
+      }
+    ],
+    "experience": [
+      {
+        "company": "TechCorp",
+        "title": "Senior Software Engineer",
+        "start": "2020-03",
+        "end": null,
+        "summary": "Led design of microservices platform serving 10M+ users."
+      },
+      {
+        "company": "StartupXYZ",
+        "title": "Software Engineer",
+        "start": "2017-06",
+        "end": "2020-02",
+        "summary": "Built data ingestion pipelines in Python."
+      },
+      {
+        "company": "TechCorp Inc",
+        "title": "Staff Engineer",
+        "start": null,
+        "end": null,
+        "summary": null
+      }
+    ],
+    "education": [
+      {
+        "institution": "UC Berkeley",
+        "degree": "Bachelor of Science",
+        "field": "Computer Science",
+        "end_year": "2017"
+      }
+    ],
+    "provenance": [
+      {
+        "field": "emails",
+        "source": "ats_json,recruiter_notes,recruiter_csv",
+        "method": "union"
+      },
+      {
+        "field": "phones",
+        "source": "ats_json,recruiter_csv",
+        "method": "e164_normalization"
+      },
+      {
+        "field": "full_name",
+        "source": "ats_json",
+        "method": "direct_field"
+      },
+      {
+        "field": "location.city",
+        "source": "ats_json",
+        "method": "direct_field"
+      },
+      {
+        "field": "location.region",
+        "source": "ats_json",
+        "method": "direct_field"
+      },
+      {
+        "field": "location.country",
+        "source": "ats_json",
+        "method": "direct_field"
+      },
+      {
+        "field": "location",
+        "source": "merged",
+        "method": "normalize_location"
+      },
+      {
+        "field": "links.linkedin",
+        "source": "ats_json",
+        "method": "direct_field"
+      },
+      {
+        "field": "links.github",
+        "source": "ats_json",
+        "method": "direct_field"
+      },
+      {
+        "field": "headline",
+        "source": "ats_json",
+        "method": "direct_field"
+      },
+      {
+        "field": "years_experience",
+        "source": "recruiter_csv",
+        "method": "direct_field"
+      },
+      {
+        "field": "skills",
+        "source": "merged",
+        "method": "union_canonical"
+      },
+      {
+        "field": "experience",
+        "source": "merged",
+        "method": "dedup_by_company_title"
+      },
+      {
+        "field": "education",
+        "source": "merged",
+        "method": "dedup_by_institution"
+      }
+    ],
+    "overall_confidence": 0.878
+  },
+  {
+    "candidate_id": "cand_034c0c031af4",
+    "full_name": "Bob Smith",
+    "emails": [
+      "bob.smith@gmail.com"
+    ],
+    "phones": [
+      "+16505550192"
+    ],
+    "location": {
+      "city": "New York",
+      "region": "NY",
+      "country": "US"
+    },
+    "links": {
+      "linkedin": "https://linkedin.com/in/bobsmith",
+      "github": null,
+      "portfolio": null,
+      "other": []
+    },
+    "headline": "ML engineer focused on NLP and recommendation systems.",
+    "years_experience": 5.0,
+    "skills": [
+      {
+        "name": "Python",
+        "confidence": 0.9,
+        "sources": [
+          "ats_json",
+          "recruiter_notes"
+        ]
+      },
+      {
+        "name": "Machine Learning",
+        "confidence": 0.9,
+        "sources": [
+          "ats_json",
+          "recruiter_notes"
+        ]
+      },
+      {
+        "name": "TensorFlow",
+        "confidence": 0.9,
+        "sources": [
+          "ats_json",
+          "recruiter_notes"
+        ]
+      },
+      {
+        "name": "SQL",
+        "confidence": 0.9,
+        "sources": [
+          "ats_json",
+          "recruiter_notes"
+        ]
+      },
+      {
+        "name": "Apache Spark",
+        "confidence": 0.9,
+        "sources": [
+          "ats_json",
+          "recruiter_notes"
+        ]
+      },
+      {
+        "name": "NLP",
+        "confidence": 0.9,
+        "sources": [
+          "ats_json",
+          "recruiter_notes"
+        ]
+      },
+      {
+        "name": "Data Pipelines",
+        "confidence": 0.7,
+        "sources": [
+          "recruiter_notes"
+        ]
+      },
+      {
+        "name": "PyTorch",
+        "confidence": 0.7,
+        "sources": [
+          "recruiter_notes"
+        ]
+      }
+    ],
+    "experience": [
+      {
+        "company": "DataSystems Inc",
+        "title": "Data Scientist",
+        "start": "2021-01",
+        "end": null,
+        "summary": "Built recommendation models improving CTR by 25%."
+      }
+    ],
+    "education": [
+      {
+        "institution": "MIT",
+        "degree": "Master of Science",
+        "field": "Data Science",
+        "end_year": "2020"
+      }
+    ],
+    "provenance": [
+      {
+        "field": "emails",
+        "source": "ats_json,recruiter_notes,recruiter_csv",
+        "method": "union"
+      },
+      {
+        "field": "phones",
+        "source": "ats_json,recruiter_notes,recruiter_csv",
+        "method": "e164_normalization"
+      },
+      {
+        "field": "full_name",
+        "source": "ats_json",
+        "method": "direct_field"
+      },
+      {
+        "field": "location.city",
+        "source": "ats_json",
+        "method": "direct_field"
+      },
+      {
+        "field": "location.region",
+        "source": "ats_json",
+        "method": "direct_field"
+      },
+      {
+        "field": "location.country",
+        "source": "ats_json",
+        "method": "direct_field"
+      },
+      {
+        "field": "location",
+        "source": "merged",
+        "method": "normalize_location"
+      },
+      {
+        "field": "links.linkedin",
+        "source": "recruiter_csv",
+        "method": "direct_field"
+      },
+      {
+        "field": "headline",
+        "source": "ats_json",
+        "method": "direct_field"
+      },
+      {
+        "field": "years_experience",
+        "source": "recruiter_csv",
+        "method": "direct_field"
+      },
+      {
+        "field": "skills",
+        "source": "merged",
+        "method": "union_canonical"
+      },
+      {
+        "field": "experience",
+        "source": "merged",
+        "method": "dedup_by_company_title"
+      },
+      {
+        "field": "education",
+        "source": "merged",
+        "method": "dedup_by_institution"
+      }
+    ],
+    "overall_confidence": 0.878
+  },
+  {
+    "candidate_id": "cand_810780a17c6f",
+    "full_name": "Corrupt Row",
+    "emails": [],
+    "phones": [],
+    "location": {
+      "city": null,
+      "region": null,
+      "country": null
+    },
+    "links": {
+      "linkedin": null,
+      "github": null,
+      "portfolio": null,
+      "other": []
+    },
+    "headline": null,
+    "years_experience": null,
+    "skills": [],
+    "experience": [],
+    "education": [],
+    "provenance": [
+      {
+        "field": "full_name",
+        "source": "recruiter_csv",
+        "method": "direct_field"
+      }
+    ],
+    "overall_confidence": 0.85
+  },
+  {
+    "candidate_id": "cand_3ccf9b300e7f",
+    "full_name": null,
+    "emails": [
+      "missing@email.com"
+    ],
+    "phones": [
+      "+442071234567"
+    ],
+    "location": {
+      "city": "London",
+      "region": null,
+      "country": "GB"
+    },
+    "links": {
+      "linkedin": null,
+      "github": null,
+      "portfolio": null,
+      "other": []
+    },
+    "headline": "Engineer at SomeCo",
+    "years_experience": null,
+    "skills": [],
+    "experience": [
+      {
+        "company": "SomeCo",
+        "title": "Engineer",
+        "start": null,
+        "end": null,
+        "summary": null
+      }
+    ],
+    "education": [],
+    "provenance": [
+      {
+        "field": "emails",
+        "source": "recruiter_csv",
+        "method": "union"
+      },
+      {
+        "field": "phones",
+        "source": "recruiter_csv",
+        "method": "e164_normalization"
+      },
+      {
+        "field": "location",
+        "source": "merged",
+        "method": "freeform_parse"
+      },
+      {
+        "field": "headline",
+        "source": "recruiter_csv",
+        "method": "direct_field"
+      },
+      {
+        "field": "experience",
+        "source": "merged",
+        "method": "dedup_by_company_title"
+      }
+    ],
+    "overall_confidence": 0.9
+  },
+  {
+    "candidate_id": "cand_50d8b4a941c2",
+    "full_name": null,
+    "emails": [],
+    "phones": [],
+    "location": {
+      "city": null,
+      "region": null,
+      "country": null
+    },
+    "links": {
+      "linkedin": null,
+      "github": null,
+      "portfolio": null,
+      "other": []
+    },
+    "headline": null,
+    "years_experience": null,
+    "skills": [],
+    "experience": [],
+    "education": [],
+    "provenance": [],
+    "overall_confidence": 0.5
+  },
+  {
+    "candidate_id": "cand_9890d38e345f",
+    "full_name": "Charlie Brown",
+    "emails": [
+      "charlie.brown@example.com"
+    ],
+    "phones": [
+      "+15125550311"
+    ],
+    "location": {
+      "city": null,
+      "region": null,
+      "country": null
+    },
+    "links": {
+      "linkedin": null,
+      "github": "https://github.com/charlieb",
+      "portfolio": null,
+      "other": []
+    },
+    "headline": null,
+    "years_experience": 3.0,
+    "skills": [
+      {
+        "name": "Frontend",
+        "confidence": 0.7,
+        "sources": [
+          "recruiter_notes"
+        ]
+      },
+      {
+        "name": "Node.js",
+        "confidence": 0.7,
+        "sources": [
+          "recruiter_notes"
+        ]
+      },
+      {
+        "name": "React",
+        "confidence": 0.7,
+        "sources": [
+          "recruiter_notes"
+        ]
+      },
+      {
+        "name": "TypeScript",
+        "confidence": 0.7,
+        "sources": [
+          "recruiter_notes"
+        ]
+      }
+    ],
+    "experience": [],
+    "education": [],
+    "provenance": [
+      {
+        "field": "emails",
+        "source": "recruiter_notes",
+        "method": "union"
+      },
+      {
+        "field": "phones",
+        "source": "recruiter_notes",
+        "method": "e164_normalization"
+      },
+      {
+        "field": "full_name",
+        "source": "recruiter_notes",
+        "method": "direct_field"
+      },
+      {
+        "field": "location",
+        "source": "merged",
+        "method": "freeform_parse"
+      },
+      {
+        "field": "links.github",
+        "source": "recruiter_notes",
+        "method": "direct_field"
+      },
+      {
+        "field": "years_experience",
+        "source": "recruiter_notes",
+        "method": "direct_field"
+      },
+      {
+        "field": "skills",
+        "source": "merged",
+        "method": "union_canonical"
+      }
+    ],
+    "overall_confidence": 0.812
+  }
+]

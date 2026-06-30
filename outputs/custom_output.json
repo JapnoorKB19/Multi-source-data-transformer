@@ -1,0 +1,107 @@
+[
+  {
+    "full_name": "Alice Johnson",
+    "primary_email": "alice.johnson@email.com",
+    "phone": "+14155552671",
+    "city": "San Francisco",
+    "region": "CA",
+    "country": "US",
+    "headline": "Experienced backend engineer with 7 years in distributed systems.",
+    "years_experience": 7.0,
+    "skills": [
+      "Python",
+      "Go",
+      "Kubernetes",
+      "AWS",
+      "Distributed Systems",
+      "REST APIs"
+    ],
+    "github": "https://github.com/alicejohnson",
+    "linkedin": "https://linkedin.com/in/alicejohnson",
+    "overall_confidence": 0.878
+  },
+  {
+    "full_name": "Bob Smith",
+    "primary_email": "bob.smith@gmail.com",
+    "phone": "+16505550192",
+    "city": "New York",
+    "region": "NY",
+    "country": "US",
+    "headline": "ML engineer focused on NLP and recommendation systems.",
+    "years_experience": 5.0,
+    "skills": [
+      "Python",
+      "Machine Learning",
+      "TensorFlow",
+      "SQL",
+      "Apache Spark",
+      "NLP",
+      "Data Pipelines",
+      "PyTorch"
+    ],
+    "github": null,
+    "linkedin": "https://linkedin.com/in/bobsmith",
+    "overall_confidence": 0.878
+  },
+  {
+    "full_name": "Corrupt Row",
+    "primary_email": null,
+    "phone": null,
+    "city": null,
+    "region": null,
+    "country": null,
+    "headline": null,
+    "years_experience": null,
+    "skills": null,
+    "github": null,
+    "linkedin": null,
+    "overall_confidence": 0.85
+  },
+  {
+    "full_name": null,
+    "primary_email": "missing@email.com",
+    "phone": "+442071234567",
+    "city": "London",
+    "region": null,
+    "country": "GB",
+    "headline": "Engineer at SomeCo",
+    "years_experience": null,
+    "skills": null,
+    "github": null,
+    "linkedin": null,
+    "overall_confidence": 0.9
+  },
+  {
+    "full_name": null,
+    "primary_email": null,
+    "phone": null,
+    "city": null,
+    "region": null,
+    "country": null,
+    "headline": null,
+    "years_experience": null,
+    "skills": null,
+    "github": null,
+    "linkedin": null,
+    "overall_confidence": 0.5
+  },
+  {
+    "full_name": "Charlie Brown",
+    "primary_email": "charlie.brown@example.com",
+    "phone": "+15125550311",
+    "city": null,
+    "region": null,
+    "country": null,
+    "headline": null,
+    "years_experience": 3.0,
+    "skills": [
+      "Frontend",
+      "Node.js",
+      "React",
+      "TypeScript"
+    ],
+    "github": "https://github.com/charlieb",
+    "linkedin": null,
+    "overall_confidence": 0.812
+  }
+]

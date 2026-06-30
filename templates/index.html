@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Candidate Data Transformer · Eightfold</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f0f4f8;color:#1a202c;min-height:100vh}
+
+/* HEADER */
+header{background:linear-gradient(135deg,#1a4e8a,#2563eb);color:#fff;padding:18px 32px;display:flex;align-items:center;gap:14px;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+header h1{font-size:19px;font-weight:800;letter-spacing:-.3px}
+header p{font-size:11.5px;opacity:.75;margin-top:2px}
+.hbadge{margin-left:auto;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:4px 12px;font-size:11px;font-weight:600}
+
+/* PIPELINE BANNER */
+.pipeline-banner{background:#fff;border-bottom:1px solid #e2e8f0;padding:14px 32px;display:flex;align-items:center;gap:0;overflow-x:auto}
+.pipe-step{display:flex;align-items:center;gap:0;flex-shrink:0}
+.pipe-node{background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:7px 14px;font-size:11.5px;font-weight:700;color:#475569;transition:all .3s;white-space:nowrap}
+.pipe-node.active{background:linear-gradient(135deg,#1a4e8a,#2563eb);color:#fff;border-color:#1a4e8a;box-shadow:0 2px 8px rgba(37,99,235,.35)}
+.pipe-node.done{background:#f0fdf4;color:#166534;border-color:#86efac}
+.pipe-arrow{color:#cbd5e1;font-size:18px;padding:0 6px;flex-shrink:0}
+
+/* LAYOUT */
+.layout{display:grid;grid-template-columns:290px 1fr;height:calc(100vh - 115px)}
+
+/* SIDEBAR */
+.sidebar{background:#fff;border-right:1px solid #e2e8f0;padding:20px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:18px}
+.sb-title{font-size:11px;font-weight:800;color:#94a3b8;text-transform:uppercase;letter-spacing:.7px;margin-bottom:6px}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-group label{font-size:12.5px;font-weight:600;color:#374151}
+.form-group small{font-size:10.5px;color:#94a3b8;line-height:1.4}
+select,input[type=text]{padding:8px 10px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:12.5px;background:#fff;color:#1a202c;outline:none;transition:border-color .15s}
+select:focus,input[type=text]:focus{border-color:#2563eb}
+
+.file-drop{border:2px dashed #e2e8f0;border-radius:10px;padding:16px;text-align:center;font-size:11.5px;color:#94a3b8;cursor:pointer;transition:all .2s}
+.file-drop:hover,.file-drop.dragover{border-color:#2563eb;background:#eff6ff;color:#2563eb}
+.file-drop input{display:none}
+#file-list{margin-top:6px;display:flex;flex-direction:column;gap:3px}
+.file-tag{background:#eff6ff;border:1px solid #bfdbfe;border-radius:5px;padding:4px 8px;font-size:11px;color:#1d4ed8;display:flex;align-items:center;justify-content:space-between}
+.file-tag .rm{cursor:pointer;color:#93c5fd;margin-left:6px}.file-tag .rm:hover{color:#ef4444}
+
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.toggle{width:36px;height:19px;background:#cbd5e1;border-radius:20px;position:relative;cursor:pointer;transition:background .2s;flex-shrink:0}
+.toggle.on{background:#2563eb}
+.toggle::after{content:'';position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:#fff;transition:transform .2s}
+.toggle.on::after{transform:translateX(17px)}
+
+.run-btn{background:linear-gradient(135deg,#1a4e8a,#2563eb);color:#fff;border:none;border-radius:10px;padding:13px;font-size:14px;font-weight:800;cursor:pointer;transition:opacity .15s,transform .1s;display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+.run-btn:hover{opacity:.91}.run-btn:active{transform:scale(.98)}.run-btn:disabled{opacity:.5;cursor:not-allowed}
+.spinner{width:16px;height:16px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* MAIN */
+.main{overflow-y:auto;display:flex;flex-direction:column}
+
+/* TABS */
+.tabs{background:#fff;border-bottom:1px solid #e2e8f0;display:flex;padding:0 24px;gap:0;flex-shrink:0}
+.tab{padding:13px 18px;font-size:13px;font-weight:600;color:#64748b;cursor:pointer;border-bottom:2.5px solid transparent;transition:all .15s;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.tab:hover{color:#2563eb}.tab.active{color:#1a4e8a;border-bottom-color:#2563eb}
+.tab-badge{background:#e2e8f0;color:#64748b;border-radius:20px;padding:1px 7px;font-size:10px;font-weight:700}
+.tab.active .tab-badge{background:#dbeafe;color:#1d4ed8}
+
+.tab-panel{display:none;padding:24px;flex:1}.tab-panel.active{display:block}
+
+/* PLACEHOLDER */
+.placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:55vh;color:#94a3b8;gap:14px;text-align:center}
+.placeholder .big{font-size:60px}.placeholder h3{font-size:19px;color:#64748b;font-weight:700}
+.placeholder p{font-size:13px;max-width:380px;line-height:1.7}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:24px}
+.stat-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px 18px;display:flex;flex-direction:column;gap:3px}
+.stat-card .val{font-size:28px;font-weight:900;color:#1a4e8a}
+.stat-card .lbl{font-size:11px;color:#64748b;font-weight:600}
+.stat-card .sub{font-size:10px;color:#94a3b8;margin-top:1px}
+
+/* PROFILE CARDS */
+.profile-grid{display:flex;flex-direction:column;gap:14px}
+.pcard{background:#fff;border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.05);transition:box-shadow .2s}
+.pcard:hover{box-shadow:0 4px 16px rgba(0,0,0,.09)}
+.pcard-header{padding:16px 20px;display:flex;align-items:center;gap:14px;cursor:pointer;background:linear-gradient(90deg,#f8fafc,#fff)}
+.avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#1a4e8a,#2563eb);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;flex-shrink:0}
+.pcard-meta{flex:1;min-width:0}
+.pcard-meta h3{font-size:15px;font-weight:800;color:#1a202c}
+.pcard-meta .sub{font-size:11.5px;color:#64748b;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.conf-pill{padding:4px 11px;border-radius:20px;font-size:11px;font-weight:800;flex-shrink:0}
+.ch{background:#dcfce7;color:#166534}.cm{background:#fef9c3;color:#854d0e}.cl{background:#fee2e2;color:#991b1b}
+.source-dots{display:flex;gap:4px;flex-shrink:0}
+.src-dot{width:8px;height:8px;border-radius:50%}
+.chevron{color:#cbd5e1;font-size:16px;transition:transform .2s;flex-shrink:0}
+.pcard-header.open .chevron{transform:rotate(90deg)}
+
+.pcard-body{display:none;border-top:1px solid #f1f5f9}
+.pcard-body.open{display:block}
+
+/* CARD INNER TABS */
+.card-tabs{display:flex;gap:0;background:#f8fafc;border-bottom:1px solid #e2e8f0;padding:0 20px}
+.ctab{padding:10px 14px;font-size:12px;font-weight:600;color:#64748b;cursor:pointer;border-bottom:2px solid transparent;transition:all .15s}
+.ctab:hover{color:#2563eb}.ctab.active{color:#1a4e8a;border-bottom-color:#2563eb}
+.ctab-panel{display:none;padding:18px 20px}.ctab-panel.active{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ctab-panel.full{display:none;padding:18px 20px}.ctab-panel.full.active{display:block}
+
+.sec-lbl{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:#94a3b8;margin-bottom:8px}
+.info-row{display:flex;align-items:flex-start;gap:8px;margin-bottom:6px;font-size:12.5px}
+.info-row .ico{font-size:14px;flex-shrink:0;margin-top:1px}
+.info-row a{color:#2563eb;text-decoration:none}.info-row a:hover{text-decoration:underline}
+.muted{color:#94a3b8;font-style:italic}
+
+.tag-wrap{display:flex;flex-wrap:wrap;gap:5px}
+.tag{border-radius:6px;padding:3px 9px;font-size:11px;font-weight:600}
+.tag-skill{background:#f0fdf4;color:#166534;border:1px solid #bbf7d0}
+.tag-src{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
+
+.exp-item{border-left:2.5px solid #bfdbfe;padding-left:12px;margin-bottom:12px}
+.exp-item h4{font-size:13px;font-weight:700;color:#1a202c}
+.exp-item .co{font-size:12px;color:#2563eb;font-weight:600}
+.exp-item .dt{font-size:11px;color:#94a3b8;margin-top:2px}
+.exp-item .sm{font-size:12px;color:#374151;margin-top:4px;line-height:1.6}
+
+/* CONFLICT HIGHLIGHT */
+.conflict-badge{background:#fef3c7;color:#92400e;border:1px solid #fcd34d;border-radius:5px;padding:2px 7px;font-size:10px;font-weight:700;margin-left:6px}
+
+/* PROVENANCE TABLE */
+.prov-table{width:100%;border-collapse:collapse;font-size:11.5px}
+.prov-table th{background:#f8fafc;padding:7px 10px;text-align:left;font-weight:700;color:#64748b;border-bottom:1.5px solid #e2e8f0;font-size:10.5px;text-transform:uppercase;letter-spacing:.5px}
+.prov-table td{padding:7px 10px;border-bottom:1px solid #f1f5f9;color:#374151}
+.prov-table tr:last-child td{border-bottom:none}
+.prov-table tr:hover td{background:#f8fafc}
+.src-badge{display:inline-block;padding:2px 7px;border-radius:4px;font-size:10.5px;font-weight:700}
+.s-ats{background:#ede9fe;color:#5b21b6}
+.s-csv{background:#dbeafe;color:#1e40af}
+.s-gh{background:#f0fdf4;color:#166534}
+.s-notes{background:#fff7ed;color:#9a3412}
+.s-merged{background:#f1f5f9;color:#475569}
+.method-badge{background:#f1f5f9;color:#475569;border-radius:4px;padding:1px 6px;font-size:10px}
+
+/* JSON box */
+.json-toggle{font-size:11px;color:#2563eb;cursor:pointer;text-decoration:underline}
+.json-box{display:none;background:#1e293b;color:#e2e8f0;border-radius:10px;padding:16px;font-size:11px;font-family:Menlo,monospace;overflow:auto;max-height:320px;margin-top:8px;white-space:pre;line-height:1.6}
+.json-box.open{display:block}
+
+/* SOURCES TAB */
+.src-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.src-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden}
+.src-card-header{padding:14px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #f1f5f9}
+.src-icon{font-size:22px}
+.src-card-header h3{font-size:14px;font-weight:800;color:#1a202c}
+.src-card-header .type{font-size:11px;color:#64748b;margin-top:1px}
+.src-count{margin-left:auto;text-align:right}
+.src-count .n{font-size:20px;font-weight:900;line-height:1}
+.src-count .l{font-size:10px;color:#94a3b8}
+.src-body{padding:14px 16px}
+.field-chips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.field-chip{background:#f8fafc;border:1px solid #e2e8f0;border-radius:4px;padding:2px 7px;font-size:10px;color:#475569;font-family:Menlo,monospace}
+.preview-item{background:#f8fafc;border-radius:6px;padding:8px 10px;margin-bottom:6px;font-size:11px;color:#374151;line-height:1.6}
+.preview-item strong{color:#1a202c}
+
+/* CONFIG TAB */
+.config-panel{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.config-box{background:#1e293b;color:#e2e8f0;border-radius:10px;padding:16px;font-size:11.5px;font-family:Menlo,monospace;white-space:pre;overflow:auto;max-height:420px;line-height:1.7}
+.config-label{font-size:13px;font-weight:700;color:#374151;margin-bottom:8px}
+
+/* EMPTY */
+.empty-state{text-align:center;padding:40px;color:#94a3b8}
+.empty-state .ei{font-size:36px;margin-bottom:8px}
+
+/* PIPELINE STEP ANIMATION */
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+.pipe-node.running{animation:pulse .8s ease-in-out infinite;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;border-color:#f59e0b}
+</style>
+</head>
+<body>
+
+<header>
+  <div style="font-size:26px">🔍</div>
+  <div>
+    <h1>Multi-Source Candidate Data Transformer</h1>
+    <p>Detect · Extract · Normalize · Merge · Project · Validate</p>
+  </div>
+  <span class="hbadge">Eightfold Assignment · Japnoor Kaur</span>
+</header>
+
+<!-- PIPELINE BANNER -->
+<div class="pipeline-banner" id="pipeline-banner">
+  <div class="pipe-step"><div class="pipe-node" id="ps-detect">🔎 Detect</div></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step"><div class="pipe-node" id="ps-extract">📥 Extract</div></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step"><div class="pipe-node" id="ps-normalize">🔧 Normalize</div></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step"><div class="pipe-node" id="ps-merge">🔀 Merge</div></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step"><div class="pipe-node" id="ps-confidence">📊 Confidence</div></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step"><div class="pipe-node" id="ps-project">🎯 Project</div></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step"><div class="pipe-node" id="ps-validate">✅ Validate</div></div>
+</div>
+
+<div class="layout">
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div>
+    <div class="sb-title">Input Sources</div>
+    <div class="file-drop" id="drop-zone" onclick="document.getElementById('fi').click()">
+      <div style="font-size:22px;margin-bottom:4px">📂</div>
+      <div><b>Drop files or click to upload</b></div>
+      <div style="margin-top:3px;font-size:11px">CSV · JSON · TXT</div>
+      <input type="file" id="fi" multiple accept=".csv,.json,.txt"/>
+    </div>
+    <div id="file-list"></div>
+    <p style="font-size:10.5px;color:#94a3b8;margin-top:6px;line-height:1.5">Leave empty to use built-in sample inputs (candidates.csv + ats_export.json + recruiter_notes.txt)</p>
+  </div>
+
+  <div class="form-group">
+    <label>Output Config</label>
+    <select id="cfg-sel">
+      <option value="default">Default — all fields + provenance</option>
+      <option value="custom">Custom — renamed fields, no provenance</option>
+    </select>
+    <small>Controls field selection, renaming, normalization</small>
+  </div>
+
+  <div class="form-group">
+    <label>GitHub Usernames</label>
+    <input type="text" id="gh-input" placeholder="alicejohnson, charlieb"/>
+    <small>Comma-separated · requires offline mode OFF</small>
+  </div>
+
+  <div class="form-group">
+    <div class="toggle-row">
+      <label>Offline mode</label>
+      <div class="toggle on" id="offline-tog"></div>
+    </div>
+    <small>On = skip live GitHub API calls</small>
+  </div>
+
+  <button class="run-btn" id="run-btn" onclick="runPipeline()">
+    <span>▶</span> Run Pipeline
+  </button>
+
+  <div id="run-log" style="font-size:10.5px;color:#94a3b8;line-height:1.7;display:none"></div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="tabs" id="tabs">
+    <div class="tab active" onclick="switchTab('results')" id="t-results">📋 Results <span class="tab-badge" id="tb-results">—</span></div>
+    <div class="tab" onclick="switchTab('sources')" id="t-sources">📂 Sources <span class="tab-badge" id="tb-sources">—</span></div>
+    <div class="tab" onclick="switchTab('config')" id="t-config">⚙️ Config</div>
+  </div>
+
+  <!-- RESULTS TAB -->
+  <div class="tab-panel active" id="panel-results">
+    <div class="placeholder" id="placeholder">
+      <div class="big">🧩</div>
+      <h3>Ready to transform</h3>
+      <p>Upload your source files (or use built-in samples) and click <b>Run Pipeline</b>.<br/>Multiple messy inputs → one clean, canonical profile per candidate.</p>
+    </div>
+  </div>
+
+  <!-- SOURCES TAB -->
+  <div class="tab-panel" id="panel-sources">
+    <!-- pre-populated by Flask on page load -->
+  </div>
+
+  <!-- CONFIG TAB -->
+  <div class="tab-panel" id="panel-config">
+    <div style="margin-bottom:16px">
+      <p style="font-size:13px;color:#374151;line-height:1.7">
+        The pipeline always builds a full <b>CanonicalProfile</b> internally. The runtime config drives a
+        <b>projection layer</b> that reshapes the output — same engine, no code changes.
+        Switch between configs and re-run to see the difference.
+      </p>
+    </div>
+    <div class="config-panel">
+      <div>
+        <div class="config-label">📄 Default Config <span style="font-size:11px;color:#94a3b8">(all fields + provenance)</span></div>
+        <div class="config-box" id="cb-default">Loading…</div>
+      </div>
+      <div>
+        <div class="config-label">🎯 Custom Config <span style="font-size:11px;color:#94a3b8">(renamed fields, provenance off)</span></div>
+        <div class="config-box" id="cb-custom">Loading…</div>
+      </div>
+    </div>
+    <div style="margin-top:20px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px">
+      <div style="font-size:13px;font-weight:700;color:#374151;margin-bottom:10px">🔑 Config Key Concepts</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:12.5px;color:#374151;line-height:1.7">
+        <div><b>path</b> — output field name<br/><b>from</b> — source path in canonical record<br/><b>type</b> — expected type (string, number, string[])</div>
+        <div><b>normalize</b> — E164 for phones, canonical for skills<br/><b>required</b> — if true, missing triggers on_missing policy<br/><b>on_missing</b> — null · omit · error</div>
+        <div><b>emails[0]</b> — first item of array<br/><b>location.city</b> — nested field access<br/><b>skills[].name</b> — map array to sub-field</div>
+        <div><b>include_confidence</b> — attach overall_confidence<br/><b>include_provenance</b> — attach provenance trail<br/><b>Source priority</b> — ats(4) csv(3) github(2) notes(1)</div>
+      </div>
+    </div>
+  </div>
+</main>
+</div>
+
+<script>
+// ── State ─────────────────────────────────────────────────────────────────
+let uploadedFiles = [], offlineMode = true, lastResults = null;
+
+// ── File upload ───────────────────────────────────────────────────────────
+const dropZone = document.getElementById('drop-zone');
+document.getElementById('fi').addEventListener('change', e => addFiles(e.target.files));
+dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('dragover'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+dropZone.addEventListener('drop', e => { e.preventDefault(); dropZone.classList.remove('dragover'); addFiles(e.dataTransfer.files); });
+
+function addFiles(files) {
+  for (const f of files) if (!uploadedFiles.find(x => x.name === f.name)) uploadedFiles.push(f);
+  renderFileList();
+}
+function removeFile(name) { uploadedFiles = uploadedFiles.filter(f => f.name !== name); renderFileList(); }
+function renderFileList() {
+  document.getElementById('file-list').innerHTML = uploadedFiles.map(f =>
+    `<div class="file-tag">📄 ${f.name}<span class="rm" onclick="removeFile('${f.name}')">×</span></div>`
+  ).join('');
+}
+
+// ── Toggle ────────────────────────────────────────────────────────────────
+const tog = document.getElementById('offline-tog');
+tog.onclick = () => { offlineMode = !offlineMode; tog.classList.toggle('on', offlineMode); };
+
+// ── Tabs ──────────────────────────────────────────────────────────────────
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('t-'+name).classList.add('active');
+  document.getElementById('panel-'+name).classList.add('active');
+}
+
+// ── Pipeline animation ────────────────────────────────────────────────────
+const STEPS = ['detect','extract','normalize','merge','confidence','project','validate'];
+function resetPipe() { STEPS.forEach(s => { const n = document.getElementById('ps-'+s); n.className='pipe-node'; }); }
+async function animatePipe() {
+  resetPipe();
+  for (const s of STEPS) {
+    const n = document.getElementById('ps-'+s);
+    n.classList.add('running');
+    await delay(260);
+    n.classList.remove('running');
+    n.classList.add('active');
+  }
+}
+function markPipeDone() { STEPS.forEach(s => { document.getElementById('ps-'+s).className='pipe-node done'; }); }
+function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+// ── Detect config mode ────────────────────────────────────────────────────
+function isCustomConfig() {
+  return document.getElementById('cfg-sel').value === 'custom';
+}
+
+// ── Run ───────────────────────────────────────────────────────────────────
+async function runPipeline() {
+  const btn = document.getElementById('run-btn');
+  const log = document.getElementById('run-log');
+  btn.disabled = true; btn.innerHTML = '<div class="spinner"></div> Running…';
+  log.style.display = 'block';
+  log.innerHTML = '⏳ Starting pipeline…';
+
+  animatePipe();
+
+  const fd = new FormData();
+  fd.append('config', document.getElementById('cfg-sel').value);
+  fd.append('github', document.getElementById('gh-input').value);
+  fd.append('offline', offlineMode ? 'true' : 'false');
+  for (const f of uploadedFiles) fd.append('sources', f);
+
+  try {
+    log.innerHTML = '📥 Extracting from sources…';
+    const res = await fetch('/api/run', { method:'POST', body:fd });
+    const data = await res.json();
+    if (data.ok) {
+      lastResults = data;
+      markPipeDone();
+      log.innerHTML = `✅ Done — ${data.count} profile(s) merged`;
+      renderResults(data);
+      renderSources(data.source_summary || []);
+      document.getElementById('tb-results').textContent = data.count;
+      document.getElementById('tb-sources').textContent = (data.source_summary||[]).length;
+      switchTab('results');
+    } else {
+      resetPipe();
+      log.innerHTML = `❌ Error: ${data.error}`;
+      document.getElementById('panel-results').innerHTML =
+        `<div style="background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:18px;color:#991b1b;font-size:13px">❌ <b>Error:</b> ${data.error}</div>`;
+    }
+  } catch(err) {
+    resetPipe();
+    log.innerHTML = `❌ Network error: ${err.message}`;
+  }
+  btn.disabled = false; btn.innerHTML = '<span>▶</span> Run Pipeline';
+}
+
+// ── Render Results ────────────────────────────────────────────────────────
+function renderResults(data) {
+  const profiles = data.profiles;
+  const skillCount = profiles.reduce((s,p) => s + skillNames(p).length, 0);
+  const withConflict = profiles.filter(p => (p.provenance||[]).length > 1).length;
+  const highConf = profiles.filter(p => (p.overall_confidence||0) >= 0.8).length;
+  const sources = new Set();
+  (data.source_summary||[]).forEach(s => sources.add(s.type));
+
+  document.getElementById('panel-results').innerHTML = `
+    <div class="stats-grid">
+      <div class="stat-card"><div class="val">${profiles.length}</div><div class="lbl">Profiles Merged</div><div class="sub">across ${sources.size} source type(s)</div></div>
+      <div class="stat-card"><div class="val">${highConf}</div><div class="lbl">High Confidence</div><div class="sub">≥ 80% overall score</div></div>
+      <div class="stat-card"><div class="val">${skillCount}</div><div class="lbl">Total Skills</div><div class="sub">canonicalized & deduped</div></div>
+      <div class="stat-card"><div class="val">${(data.source_summary||[]).reduce((s,x)=>s+x.records,0)}</div><div class="lbl">Raw Records In</div><div class="sub">→ ${profiles.length} canonical out</div></div>
+    </div>
+    <div class="profile-grid" id="cards"></div>
+  `;
+  const cards = document.getElementById('cards');
+  profiles.forEach((p,i) => cards.appendChild(buildCard(p, i)));
+}
+
+function skillNames(p) {
+  return Array.isArray(p.skills) ? p.skills.map(s => typeof s==='string'?s:s.name).filter(Boolean) : [];
+}
+
+function srcClass(s) {
+  if (s.includes('ats')) return 's-ats';
+  if (s.includes('csv')) return 's-csv';
+  if (s.includes('github') || s.includes('gh')) return 's-gh';
+  if (s.includes('notes')) return 's-notes';
+  return 's-merged';
+}
+function srcColor(s) {
+  if (s.includes('ats')) return '#7c3aed';
+  if (s.includes('csv')) return '#2563eb';
+  if (s.includes('github')) return '#059669';
+  if (s.includes('notes')) return '#d97706';
+  return '#94a3b8';
+}
+
+function buildCard(p, idx) {
+  const custom = isCustomConfig();
+  const name = p.full_name || p.name || '(unnamed)';
+  const initials = name==='(unnamed)' ? '?' : name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+
+  // ── field reading differs between default and custom output ──
+  const emails  = custom ? (p.primary_email ? [p.primary_email] : []) : (p.emails || []);
+  const phones  = custom ? (p.phone ? [p.phone] : []) : (p.phones || []);
+
+  // location: custom = flat fields, default = nested object
+  const locStr  = custom
+    ? [p.city, p.region, p.country].filter(Boolean).join(', ')
+    : [p.location?.city, p.location?.region, p.location?.country].filter(Boolean).join(', ');
+
+  // links: custom = top-level, default = nested links object
+  const linkedin = custom ? p.linkedin : (p.links||{}).linkedin;
+  const github   = custom ? p.github   : (p.links||{}).github;
+
+  const conf = p.overall_confidence || 0;
+  const confCls = conf>=0.8?'ch':conf>=0.6?'cm':'cl';
+  const confPct = Math.round(conf*100);
+  const skills = skillNames(p);
+  const experience = p.experience||[];
+  const education = p.education||[];
+  const provenance = p.provenance||[];
+
+  // Detect which sources contributed
+  const srcSet = new Set(provenance.map(pr => pr.source.split(',')[0]));
+  const srcDots = [...srcSet].map(s =>
+    `<div class="src-dot" style="background:${srcColor(s)}" title="${s}"></div>`
+  ).join('');
+
+  const card = document.createElement('div');
+  card.className = 'pcard';
+  card.innerHTML = `
+    <div class="pcard-header" onclick="toggleCard(this, ${idx})">
+      <div class="avatar">${initials}</div>
+      <div class="pcard-meta">
+        <h3>${name}</h3>
+        <div class="sub">${emails[0]||phones[0]||p.candidate_id||'No contact info'}</div>
+      </div>
+      <div class="source-dots" title="Contributing sources">${srcDots}</div>
+      <span class="conf-pill ${confCls}">${confPct}% confident</span>
+      <span class="chevron">›</span>
+    </div>
+    <div class="card-body" id="cbody-${idx}">
+      <div class="card-tabs">
+        <div class="ctab active" onclick="switchCtab(${idx},'overview',this)">📋 Overview</div>
+        <div class="ctab" onclick="switchCtab(${idx},'career',this)">💼 Career</div>
+        <div class="ctab" onclick="switchCtab(${idx},'provenance',this)">🔍 Provenance</div>
+        <div class="ctab" onclick="switchCtab(${idx},'json',this)">{ } JSON</div>
+      </div>
+
+      <!-- OVERVIEW -->
+      <div class="ctab-panel active" id="ct-${idx}-overview">
+        <div>
+          ${custom ? `
+            <div style="background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:11px;color:#92400e">
+              <b>⚙️ Custom Config active</b> — fields are renamed &amp; flattened:<br/>
+              <span style="font-family:Menlo,monospace">emails[0]→primary_email &nbsp;·&nbsp; location.city→city &nbsp;·&nbsp; links.github→github</span>
+            </div>
+          ` : `
+            <div style="background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:11px;color:#166534">
+              <b>📋 Default Config active</b> — full canonical schema with nested objects &amp; provenance
+            </div>
+          `}
+
+          <div class="sec-lbl">${custom ? 'primary_email · phone · city/region/country' : 'emails · phones · location'}</div>
+          ${emails.map(e=>`<div class="info-row"><span class="ico">✉️</span>
+            <span style="font-family:Menlo,monospace;font-size:11.5px">${custom?'primary_email:':''}</span>
+            &nbsp;${e}
+          </div>`).join('')||'<div class="info-row"><span class="muted">No email</span></div>'}
+          ${phones.map(ph=>`<div class="info-row"><span class="ico">📱</span>
+            <span style="font-family:Menlo,monospace;font-size:11.5px">${custom?'phone:':''}</span>
+            &nbsp;${ph} <span style="font-size:10px;background:#f0fdf4;color:#166534;border-radius:4px;padding:1px 5px;margin-left:4px">E.164</span>
+          </div>`).join('')}
+          ${locStr ? `<div class="info-row"><span class="ico">📍</span>
+            ${custom
+              ? `<span><span style="font-family:Menlo,monospace;font-size:11px;color:#7c3aed">city</span> · <span style="font-family:Menlo,monospace;font-size:11px;color:#7c3aed">region</span> · <span style="font-family:Menlo,monospace;font-size:11px;color:#7c3aed">country</span> &nbsp;→&nbsp; ${locStr}</span>`
+              : `<span>${locStr} &nbsp;<span style="font-size:10px;background:#eff6ff;color:#1d4ed8;border-radius:4px;padding:1px 5px">ISO-3166</span></span>`
+            }
+          </div>` : ''}
+          ${p.years_experience!=null?`<div class="info-row"><span class="ico">⏱</span>${p.years_experience} years experience</div>`:''}
+
+          ${linkedin||github?`
+            <div class="sec-lbl" style="margin-top:12px">${custom?'github · linkedin (top-level)':'links.github · links.linkedin (nested)'}</div>
+            ${linkedin?`<div class="info-row"><span class="ico">🔗</span><a href="${linkedin}" target="_blank">LinkedIn</a>${custom?'&nbsp;<span style="font-family:Menlo,monospace;font-size:10px;color:#7c3aed">linkedin</span>':'&nbsp;<span style="font-family:Menlo,monospace;font-size:10px;color:#64748b">links.linkedin</span>'}</div>`:''}
+            ${github?`<div class="info-row"><span class="ico">🐙</span><a href="${github}" target="_blank">GitHub</a>${custom?'&nbsp;<span style="font-family:Menlo,monospace;font-size:10px;color:#7c3aed">github</span>':'&nbsp;<span style="font-family:Menlo,monospace;font-size:10px;color:#64748b">links.github</span>'}</div>`:''}
+          `:''}
+        </div>
+        <div>
+          ${p.headline?`<div class="sec-lbl">Headline</div><div style="font-size:12.5px;color:#374151;line-height:1.6;margin-bottom:14px;background:#f8fafc;border-radius:8px;padding:10px">${p.headline}</div>`:''}
+          <div class="sec-lbl">Skills
+            <span style="font-weight:500;color:#94a3b8">(${skills.length} canonical)</span>
+            ${custom
+              ? `&nbsp;<span style="font-size:10px;background:#fffbeb;color:#92400e;border:1px solid #fcd34d;border-radius:4px;padding:1px 6px">skills[].name → string[]</span>`
+              : `&nbsp;<span style="font-size:10px;background:#f0fdf4;color:#166534;border:1px solid #86efac;border-radius:4px;padding:1px 6px">[{name, confidence, sources[]}]</span>`
+            }
+          </div>
+          ${skills.length
+            ? `<div class="tag-wrap">${skills.map(s=>`<span class="tag tag-skill">${s}</span>`).join('')}</div>`
+            : `<div class="muted" style="font-size:12px">None extracted</div>`
+          }
+          ${!custom && p.skills?.length ? `
+            <div style="margin-top:8px;font-size:11px;color:#64748b">
+              ${p.skills.slice(0,2).map(s=>`
+                <span style="font-family:Menlo,monospace;background:#f8fafc;border:1px solid #e2e8f0;border-radius:5px;padding:2px 7px;margin-right:4px">
+                  {name:"${s.name}", conf:${s.confidence}, src:["${(s.sources||[]).join('","')}"]}
+                </span>
+              `).join('')}
+              ${p.skills.length>2?`<span style="color:#94a3b8">+${p.skills.length-2} more…</span>`:''}
+            </div>
+          ` : ''}
+          ${p.candidate_id?`<div class="sec-lbl" style="margin-top:14px">Candidate ID</div><div style="font-family:Menlo,monospace;font-size:11px;color:#475569;background:#f8fafc;border-radius:6px;padding:6px 10px">${p.candidate_id}</div>`:''}
+        </div>
+      </div>
+
+      <!-- CAREER -->
+      <div class="ctab-panel full" id="ct-${idx}-career">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+          <div>
+            <div class="sec-lbl">Experience ${experience.length?`(${experience.length})`:''}
+            </div>
+            ${experience.length ? experience.map(e=>`
+              <div class="exp-item">
+                <h4>${e.title||'Unknown role'}</h4>
+                <div class="co">${e.company||'Unknown company'}</div>
+                <div class="dt">${e.start||'?'} → ${e.end||'present'}</div>
+                ${e.summary?`<div class="sm">${e.summary}</div>`:''}
+              </div>
+            `).join('') : '<div class="empty-state"><div class="ei">📭</div>No experience data</div>'}
+          </div>
+          <div>
+            <div class="sec-lbl">Education ${education.length?`(${education.length})`:''}
+            </div>
+            ${education.length ? education.map(e=>`
+              <div class="exp-item">
+                <h4>${e.institution||'Unknown institution'}</h4>
+                <div class="co">${[e.degree,e.field].filter(Boolean).join(' · ')||''}</div>
+                <div class="dt">${e.end_year?'Graduated '+e.end_year:''}</div>
+              </div>
+            `).join('') : '<div class="empty-state"><div class="ei">🎓</div>No education data</div>'}
+          </div>
+        </div>
+      </div>
+
+      <!-- PROVENANCE -->
+      <div class="ctab-panel full" id="ct-${idx}-provenance">
+        ${provenance.length ? `
+        <p style="font-size:12px;color:#64748b;margin-bottom:12px;line-height:1.6">
+          Every field is traceable to its source. Confidence is reduced when sources conflict.
+        </p>
+        <table class="prov-table">
+          <thead><tr><th>Field</th><th>Source</th><th>Method</th></tr></thead>
+          <tbody>
+            ${provenance.map(pr=>`
+              <tr>
+                <td><b>${pr.field}</b></td>
+                <td>${pr.source.split(',').map(s=>`<span class="src-badge ${srcClass(s.trim())}">${s.trim()}</span>`).join(' ')}</td>
+                <td><span class="method-badge">${pr.method}</span></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+        ` : '<div class="empty-state"><div class="ei">🔍</div>Provenance not included in this config</div>'}
+      </div>
+
+      <!-- JSON -->
+      <div class="ctab-panel full" id="ct-${idx}-json">
+        <p style="font-size:12px;color:#64748b;margin-bottom:8px">Raw projected output for this profile:</p>
+        <pre class="json-box open">${JSON.stringify(p, null, 2)}</pre>
+      </div>
+    </div>
+  `;
+  return card;
+}
+
+function toggleCard(header, idx) {
+  header.classList.toggle('open');
+  document.getElementById('cbody-'+idx).classList.toggle('open');
+}
+
+function switchCtab(idx, name, el) {
+  const body = document.getElementById('cbody-'+idx);
+  body.querySelectorAll('.ctab').forEach(t => t.classList.remove('active'));
+  body.querySelectorAll('.ctab-panel').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById(`ct-${idx}-${name}`).classList.add('active');
+}
+
+// ── Render Sources ────────────────────────────────────────────────────────
+function renderSources(summary) {
+  if (!summary.length) return;
+  document.getElementById('tb-sources').textContent = summary.length;
+  document.getElementById('panel-sources').innerHTML = `
+    <p style="font-size:13px;color:#374151;margin-bottom:16px;line-height:1.7">
+      Raw inputs <b>before</b> any merging. Field names are kept exactly as they appear in each source —
+      the extractor layer handles remapping to the canonical schema.
+    </p>
+    <div class="src-grid">
+      ${summary.map(s => `
+        <div class="src-card">
+          <div class="src-card-header" style="border-left:4px solid ${s.color||'#94a3b8'}">
+            <span class="src-icon">${s.icon}</span>
+            <div>
+              <h3>${s.source}</h3>
+              <div class="type">${s.type}</div>
+            </div>
+            <div class="src-count">
+              <div class="n" style="color:${s.color}">${s.records}</div>
+              <div class="l">records · ${s.valid} valid</div>
+            </div>
+          </div>
+          <div class="src-body">
+
+            <div class="sec-lbl">Raw Field Names (as-is from source)</div>
+            <div class="field-chips">
+              ${(s.fields||[]).map(f=>`<span class="field-chip">${f}</span>`).join('')}
+            </div>
+
+            ${s.field_remap ? `
+              <div class="sec-lbl" style="margin-top:12px">🔀 Field Remapping (ATS → Canonical)</div>
+              <p style="font-size:11px;color:#64748b;margin-bottom:6px">${s.remap_note}</p>
+              <table style="width:100%;border-collapse:collapse;font-size:11px">
+                <tr style="background:#f8fafc">
+                  <th style="padding:5px 8px;text-align:left;color:#64748b;border-bottom:1px solid #e2e8f0;font-weight:700">ATS field</th>
+                  <th style="padding:5px 8px;text-align:left;color:#64748b;border-bottom:1px solid #e2e8f0;font-weight:700">→ Canonical field</th>
+                </tr>
+                ${s.field_remap.map(([from,to],i)=>`
+                  <tr style="background:${i%2===0?'#fff':'#f8fafc'}">
+                    <td style="padding:4px 8px;font-family:Menlo,monospace;color:#7c3aed;border-bottom:1px solid #f1f5f9">${from}</td>
+                    <td style="padding:4px 8px;font-family:Menlo,monospace;color:#059669;border-bottom:1px solid #f1f5f9">${to}</td>
+                  </tr>
+                `).join('')}
+              </table>
+            ` : ''}
+
+            <div class="sec-lbl" style="margin-top:12px">Preview — first 3 records</div>
+            ${(s.preview||[]).map((r,i) => {
+              const entries = Object.entries(r).filter(([k,v])=>v!=null&&v!=='');
+              if (r.excerpt) return `<div class="preview-item" style="font-style:italic;color:#374151">"${r.excerpt}"</div>`;
+              return `
+                <div class="preview-item">
+                  <div style="font-size:10px;font-weight:700;color:#94a3b8;margin-bottom:3px">Record ${i+1}</div>
+                  ${entries.slice(0,6).map(([k,v])=>
+                    `<div><strong>${k}:</strong> <span style="color:${v==='INVALID-EMAIL'||v==='not-a-list'||v==='000'?'#ef4444':'#374151'}">${Array.isArray(v)?v.join(', '):String(v).slice(0,70)}</span></div>`
+                  ).join('')}
+                </div>
+              `;
+            }).join('')}
+
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+// Pre-load sources on page load from Flask
+(function() {
+  const preloaded = {{ source_summary | tojson }};
+  if (preloaded && preloaded.length) renderSources(preloaded);
+})();
+
+// ── Load configs for Config tab ───────────────────────────────────────────
+async function loadConfigs() {
+  try {
+    const [defRes, cusRes] = await Promise.all([
+      fetch('/static/default_config.json'), fetch('/static/custom_config.json')
+    ]);
+    document.getElementById('cb-default').textContent = JSON.stringify(await defRes.json(), null, 2);
+    document.getElementById('cb-custom').textContent = JSON.stringify(await cusRes.json(), null, 2);
+  } catch(e) {
+    document.getElementById('cb-default').textContent = 'Could not load config';
+  }
+}
+loadConfigs();
+</script>
+</body>
+</html>
